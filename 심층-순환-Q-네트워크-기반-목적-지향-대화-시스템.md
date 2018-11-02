@@ -29,4 +29,28 @@ DQN 대화 관리자: 말뭉치에 부착된 실제 정답이 아닌, 환경에�
 
 화행(포괄적 의도) + concept sequence(종속적 세부 의미)
 
-TODO
+발화 의도는 이런 쌍으로 일반화될 수 있음 (예: request@alarmtable_register_time)
+
+## 목적 지향 대화 시스템
+
+양방향 LSTM 자연어 이해 계층 + 단방향 LSTM 대화 관리자 계층
+
+자연어 이해 계층: GloVe 형태소 임베딩의 sequence -> 발화 임베딩
+
+이 때 양방향 LSTM에 self-attention mechanism 적용
+
+https://ratsgo.github.io/from%20frequency%20to%20semantics/2017/10/06/attention/
+
+## 심층 순환 Q 네트워크 기반 대화 시스템
+
+LSTM 기반 목적 지향 시스템에서 예측한 에이전트의 의도를 주어진 환경에서 적용하여 의도에 대한 보상을 구함
+
+앞의 모델을 정답 모델로 간주하고, target_LSTM에 Utterance input만 넣고 정답 모델처럼 수행할 수 있도록 학습?
+
+---
+
+# 실험
+
+자체 구축 일정 관리 말뭉치. 13895 발화, 654 대화
+
+성능 평가는 미리 태깅된 의도를 얼마나 잘 파악하는지로 평가
